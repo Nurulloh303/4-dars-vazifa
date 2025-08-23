@@ -1,3 +1,5 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,115 +14,110 @@
 
   <!-- MDB -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/9.1.0/mdb.min.css" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
+
+
 
 <div class="container">
 
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container">
-      <a class="navbar-brand me-2" href="https://mdbgo.com/">
-        <img src="https://mdbcdn.b-cdn.net/img/logo/mdb-transaprent-noshadows.webp"
-             height="16" alt="MDB Logo" loading="lazy"/>
+      <a class="navbar-brand me-2" href="{% url 'home' %}">
+        <img src="{% static 'img/img.png' %}" height="30" alt="Logo" loading="lazy"/>
       </a>
-
-      <!-- Toggle button -->
-      <button data-mdb-collapse-init class="navbar-toggler" type="button" data-mdb-target="#navbarButtonsExample"
-              aria-controls="navbarButtonsExample" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" data-mdb-collapse-init data-mdb-target="#navbarButtonsExample">
         <i class="fas fa-bars"></i>
       </button>
-
-      <!-- Collapsible wrapper -->
       <div class="collapse navbar-collapse" id="navbarButtonsExample">
-        <!-- Left links -->
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'home'  %}">Asosiy menu</a>
-          </li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Asosiy menu</a></li>
         </ul>
-        <!-- Left links -->
-
-        <div class="d-flex align-items-center">
-          <button data-mdb-ripple-init type="button" class="btn btn-link px-3 me-2">
-            Login
-          </button>
-          <button data-mdb-ripple-init type="button" class="btn btn-primary me-3">
-            Sign up for free
-          </button>
-          <a data-mdb-ripple-init class="btn btn-dark px-3" href="https://github.com/mdbootstrap/mdb-ui-kit" role="button">
-            <i class="fab fa-github"></i>
-          </a>
-        </div>
       </div>
-      <!-- Collapsible wrapper -->
     </div>
   </nav>
   <!-- Navbar -->
 
-  <!-- Carousel -->
   <div id="carouselExampleCrossfade" class="carousel slide carousel-fade" data-mdb-ride="carousel" data-mdb-carousel-init>
-    <div class="carousel-indicators">
-      <button type="button" data-mdb-target="#carouselExampleCrossfade" data-mdb-slide-to="0" class="active"
-              aria-current="true" aria-label="Slide 1"></button>
-      <button type="button" data-mdb-target="#carouselExampleCrossfade" data-mdb-slide-to="1" aria-label="Slide 2"></button>
-      <button type="button" data-mdb-target="#carouselExampleCrossfade" data-mdb-slide-to="2" aria-label="Slide 3"></button>
-    </div>
-
-    <div class="carousel-inner">
-      <div class="carousel-item active">
-        <img src="https://mdbcdn.b-cdn.net/img/new/slides/041.webp" class="d-block w-100" alt="Wild Landscape"/>
-      </div>
-      <div class="carousel-item">
-        <img src="https://mdbcdn.b-cdn.net/img/new/slides/042.webp" class="d-block w-100" alt="Camera"/>
-      </div>
-      <div class="carousel-item">
-        <img src="https://mdbcdn.b-cdn.net/img/new/slides/043.webp" class="d-block w-100" alt="Exotic Fruits"/>
-      </div>
-    </div>
-
-    <button class="carousel-control-prev" type="button" data-mdb-target="#carouselExampleCrossfade" data-mdb-slide="prev">
-      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Previous</span>
-    </button>
-    <button class="carousel-control-next" type="button" data-mdb-target="#carouselExampleCrossfade" data-mdb-slide="next">
-      <span class="carousel-control-next-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Next</span>
-    </button>
+  <div class="carousel-indicators">
+    <button
+      type="button"
+      data-mdb-target="#carouselExampleCrossfade"
+      data-mdb-slide-to="0"
+      class="active"
+      aria-current="true"
+      aria-label="Slide 1"
+    ></button>
+    <button
+      type="button"
+      data-mdb-target="#carouselExampleCrossfade"
+      data-mdb-slide-to="1"
+      aria-label="Slide 2"
+    ></button>
+    <button
+      type="button"
+      data-mdb-target="#carouselExampleCrossfade"
+      data-mdb-slide-to="2"
+      aria-label="Slide 3"
+    ></button>
   </div>
-  <!-- Carousel -->
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://mdbcdn.b-cdn.net/img/new/slides/041.webp" class="d-block w-100" alt="Wild Landscape" height="150"/>
+    </div>
+    <div class="carousel-item">
+      <img src="{%static 'img/img_1.png'%}" class="d-block w-100" alt="Camera" height="150"/>
+    </div>
+    <div class="carousel-item">
+      <img src="https://fotolifeakademi.com/uploads/2020/04/manzara-fotografi-cekmek-724x394.webp" class="d-block w-100" alt="Exotic Fruits" height="150"/>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-mdb-target="#carouselExampleCrossfade" data-mdb-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-mdb-target="#carouselExampleCrossfade" data-mdb-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
 
   <!-- Content -->
   <div class="container mt-5 mb-5">
     <div class="row">
 
-      <!-- Janr list -->
       <div class="col-3">
         <div class="list-group list-group-light">
           {% for janr in janres %}
           <a href="{% url 'by_janr' janr.pk %}"
-     class="list-group-item list-group-item-action px-3 border-0 {% if janr.id == request.resolver_match.kwargs.janr_id %}active{% endif %}">
-     {{ janr.name }}
+             class="list-group-item list-group-item-action px-3 border-0 {% if janr.id == request.resolver_match.kwargs.janr_id %}active{% endif %}">
+            {{ janr.name }}
           </a>
           {% endfor %}
         </div>
       </div>
 
-      <!-- Books -->
       <div class="col-9">
         <div class="row row-cols-1 row-cols-md-3 g-4">
           {% for book in books %}
           <div class="col">
             <div class="card h-100">
-              <img src="https://mdbcdn.b-cdn.net/img/new/standard/city/044.webp" class="card-img-top" alt="Book Image"/>
+              {% if book.image %}
+                <img src="{{ book.image.url }}" class="card-img-top" alt="{{ book.title }}" style="height:300px; object-fit:cover;"/>
+              {% else %}
+                <img src="https://daryo.uz/static/2021/01/pul-yo%E2%80%98q.jpg" class="card-img-top" alt="No Image" style="height:300px; object-fit:cover;"/>
+              {% endif %}
+
               <div class="card-body">
-                <h5 class="card-title">{{ book.title }}</h5>
-                <p class="card-text">
-                  {{ book.description|truncatewords:10 }}
-                </p>
+                <a href="{% url 'by_book' book.pk %}"><h5 class="card-title">{{ book.title }}</h5></a>
+                <p class="text-muted">👤 {{ book.author.full_name }}</p>
+                <p class="card-text">{{ book.description|truncatewords:15 }}</p>
               </div>
               <div class="card-footer">
-                <small class="text-muted">{{ book.created }}</small>
+                <small class="text-muted">{{ book.created|date:"d.m.Y" }}</small>
               </div>
             </div>
           </div>
@@ -130,72 +127,27 @@
 
     </div>
   </div>
-  <!-- Content -->
 
 </div>
 
 <!-- Footer -->
 <footer class="text-center text-lg-start bg-body-tertiary text-muted">
-  <section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom">
-    <div class="me-5 d-none d-lg-block">
-      <span>Get connected with us on social networks:</span>
-    </div>
-    <div>
-      <a href="" class="me-4 text-reset"><i class="fab fa-facebook-f"></i></a>
-      <a href="" class="me-4 text-reset"><i class="fab fa-twitter"></i></a>
-      <a href="" class="me-4 text-reset"><i class="fab fa-google"></i></a>
-      <a href="" class="me-4 text-reset"><i class="fab fa-instagram"></i></a>
-      <a href="" class="me-4 text-reset"><i class="fab fa-linkedin"></i></a>
-      <a href="" class="me-4 text-reset"><i class="fab fa-github"></i></a>
-    </div>
-  </section>
-
-  <section class="">
-    <div class="container text-center text-md-start mt-5">
-      <div class="row mt-3">
-        <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
-          <h6 class="text-uppercase fw-bold mb-4">
-            <i class="fas fa-gem me-3"></i>Company name
-          </h6>
-          <p>Here you can use rows and columns to organize your footer content.</p>
-        </div>
-
-        <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
-          <h6 class="text-uppercase fw-bold mb-4">Products</h6>
-          <p><a href="#!" class="text-reset">Angular</a></p>
-          <p><a href="#!" class="text-reset">React</a></p>
-          <p><a href="#!" class="text-reset">Vue</a></p>
-          <p><a href="#!" class="text-reset">Laravel</a></p>
-        </div>
-
-        <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
-          <h6 class="text-uppercase fw-bold mb-4">Useful links</h6>
-          <p><a href="#!" class="text-reset">Pricing</a></p>
-          <p><a href="#!" class="text-reset">Settings</a></p>
-          <p><a href="#!" class="text-reset">Orders</a></p>
-          <p><a href="#!" class="text-reset">Help</a></p>
-        </div>
-
-        <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
-          <h6 class="text-uppercase fw-bold mb-4">Contact</h6>
-          <p><i class="fas fa-home me-3"></i> Fergana BookShop, UZ</p>
-          <p><i class="fas fa-envelope me-3"></i> nurulloh637@gmail.com</p>
-          <p><i class="fas fa-phone me-3"></i> +998 94-428-43-01</p>
-          <p><i class="fas fa-print me-3"></i> +998 94-428-43-01</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <div class="text-center p-4" style="background-color: rgba(0, 0, 0, 0.05);">
-    © 2021 Copyright:
-    <a class="text-reset fw-bold" href="https://mdbootstrap.com/">MDBootstrap.com</a>
+    © 2024 Copyright:
+    <a class="text-reset fw-bold" href="#">Fergana BookShop</a>
   </div>
 </footer>
 <!-- Footer -->
 
-<!-- MDB JS -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/9.1.0/mdb.umd.min.js"></script>
 
+
+<script>
+  // Initialization for ES Users
+import { Carousel, initMDB } from "mdb-ui-kit";
+
+initMDB({ Carousel });
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/9.1.0/mdb.umd.min.js"></script>
 </body>
 </html>
